@@ -1286,8 +1286,12 @@ footer a:hover {
 }
 
 @media (max-width: 768px) {
-    .section-padding { padding: 64px 5%; }
-    .section-header { margin-bottom: 38px; }
+    .navbar {
+        padding: 14px 18px;
+    }
+
+    .section-padding { padding: 56px 18px; }
+    .section-header { margin-bottom: 32px; }
 
     .nav-links {
         position: fixed;
@@ -1299,98 +1303,178 @@ footer a:hover {
         flex-direction: column;
         justify-content: center;
         align-items: center;
-        gap: 28px;
+        gap: 24px;
         transition: right 0.35s ease-in-out;
         z-index: 90;
     }
 
     .nav-links.active { right: 0; }
-    .nav-links a { font-size: 1.4rem; font-family: var(--font-heading); }
-    .hamburger { display: flex; }
+    .nav-links a { font-size: 1.35rem; font-family: var(--font-heading); }
+    .hamburger { display: flex; min-width: 44px; min-height: 44px; align-items: center; justify-content: center; }
 
     .hamburger.active span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
     .hamburger.active span:nth-child(2) { opacity: 0; }
     .hamburger.active span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
 
     .hero {
-        padding: 96px 5% 64px;
+        min-height: auto;
+        padding: 88px 18px 54px;
     }
 
     .hero-inner {
         flex-direction: column;
         text-align: center;
-        gap: 36px;
+        gap: 30px;
     }
 
     .hero-content {
         display: flex;
         flex-direction: column;
         align-items: center;
+        width: 100%;
+    }
+
+    .subtitle {
+        font-size: 0.72rem;
+        letter-spacing: 0.14em;
+        margin-bottom: 12px;
+    }
+
+    .title {
+        font-size: clamp(2.15rem, 9.5vw, 2.9rem);
+        margin-bottom: 16px;
+    }
+
+    .description {
+        font-size: 0.96rem;
+        margin-bottom: 20px;
     }
 
     .hero-metrics {
-        justify-content: center;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px 18px;
+        width: 100%;
+        padding: 16px 0;
+    }
+
+    .metric-val {
+        font-size: 1.18rem;
+    }
+
+    .metric-lbl {
+        font-size: 0.65rem;
     }
 
     .hero-buttons {
-        flex-direction: column;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
         width: 100%;
-        align-items: center;
+        margin-top: 16px;
+    }
+
+    .hero-buttons .btn-hero-full,
+    .hero-buttons .btn-primary:first-child {
+        grid-column: 1 / -1;
     }
 
     .btn {
         width: 100%;
-        max-width: 320px;
+        max-width: none;
+        min-height: 44px;
+        padding: 11px 14px;
+        font-size: 0.84rem;
     }
 
     .hero-frame {
-        max-width: 320px;
+        max-width: 100%;
+        padding: 10px;
     }
 
     .about-grid {
         grid-template-columns: 1fr;
-        gap: 36px;
+        gap: 28px;
+    }
+
+    .education {
+        padding: 22px 20px;
     }
 
     .master-banner {
-        padding: 24px 20px;
+        padding: 22px 18px;
+        gap: 18px;
+        margin-bottom: 28px;
+    }
+
+    .master-banner-actions {
+        width: 100%;
+        align-items: stretch;
+    }
+
+    .master-meta {
+        text-align: center;
     }
 
     .card-front {
         grid-template-columns: 1fr;
-        gap: 18px;
-        padding: 20px;
+        gap: 16px;
+        padding: 16px;
     }
 
     .card-media {
-        height: 225px;
+        height: 220px;
     }
 
     .card-actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 9px;
         width: 100%;
     }
 
-    .card-actions .expand-btn,
+    .card-actions .expand-btn {
+        grid-column: 1 / -1;
+        justify-content: center;
+        min-height: 44px;
+    }
+
     .card-actions .pdf-download-btn,
     .card-actions .lookbook-btn {
-        flex: 1 1 auto;
         justify-content: center;
+        min-height: 44px;
+        padding: 10px 10px;
+        font-size: 0.82rem;
+        white-space: nowrap;
     }
 
     .card-dropdown-content {
-        padding: 24px 16px 32px;
+        padding: 20px 14px 28px;
     }
 
     .dropdown-gallery {
         grid-template-columns: 1fr;
+        gap: 16px;
     }
 
     .gallery-item img {
-        height: 250px;
+        height: 245px;
+    }
+
+    .exp-card,
+    .skill-card {
+        padding: 20px;
     }
 
     .contact {
-        padding: 76px 5%;
+        padding: 64px 18px;
+    }
+
+    .contact .hero-buttons {
+        grid-template-columns: 1fr;
+        max-width: 340px;
+        margin-left: auto;
+        margin-right: auto;
     }
 }
 
