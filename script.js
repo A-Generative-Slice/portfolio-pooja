@@ -1,7 +1,7 @@
 document.addEventListener('DOMContentLoaded', () => {
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    // Scroll reveal using IntersectionObserver (performant & anchor-jump safe)
+    // Scroll reveal using IntersectionObserver
     const reveals = document.querySelectorAll('.reveal');
     if (prefersReducedMotion || !('IntersectionObserver' in window)) {
         reveals.forEach((el) => el.classList.add('active'));
@@ -67,7 +67,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // Portfolio category accordion (non-exclusive for side-by-side comparison & zero scroll jump)
+    // Portfolio category accordion (non-exclusive; ignores clicks on PDF/Lookbook links or preview image)
     const portfolioCards = document.querySelectorAll('.portfolio-card');
 
     portfolioCards.forEach((card) => {
@@ -86,15 +86,13 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         };
 
-        // Start collapsed dropdowns as inert so keyboard focus skips hidden controls
         if (dropdown) {
             dropdown.inert = true;
         }
 
         if (cardFront) {
             cardFront.addEventListener('click', (e) => {
-                // Avoid triggering when clicking the preview media (opens lightbox)
-                if (e.target.closest('.card-media')) return;
+                if (e.target.closest('a, .card-media')) return;
                 toggleCard();
             });
         }

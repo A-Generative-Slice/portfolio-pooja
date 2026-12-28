@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Printable A4 resume of H. Pooja, Fashion &amp; Costume Designer and Educator in Chennai, Tamil Nadu.">
-    <meta name="theme-color" content="#1A1953">
+    <meta name="theme-color" content="#161210">
     <title>H. Pooja | Resume</title>
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="canonical" href="https://a-generative-slice.github.io/portfolio-pooja/resume.html">
@@ -14,10 +14,11 @@
     <style>
         :root {
             --bg-color: #ffffff;
-            --text-primary: #111111;
-            --text-secondary: #444444;
-            --accent-color: #1A1953;
-            --accent-light: #2F2FE4;
+            --text-primary: #181411;
+            --text-secondary: #433B34;
+            --accent-color: #161210;
+            --accent-gold: #8C6219;
+            --accent-rose: #7C2D47;
             --font-heading: 'Playfair Display', serif;
             --font-body: 'Outfit', sans-serif;
         }
@@ -30,7 +31,7 @@
 
         body {
             font-family: var(--font-body);
-            background-color: #f0f0f0;
+            background-color: #2B2521;
             color: var(--text-primary);
             margin: 0;
             padding: 20px;
@@ -48,45 +49,61 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: 12px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .action-group {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
         }
 
         .back-link {
-            color: var(--accent-color);
+            color: #FAF7F2;
             text-decoration: none;
-            font-size: 0.95rem;
+            font-size: 0.9rem;
             font-weight: 500;
-            padding: 10px 16px;
+            padding: 9px 16px;
             border-radius: 999px;
-            background: #ffffff;
-            border: 1px solid rgba(26, 25, 83, 0.15);
+            background: rgba(22, 18, 16, 0.85);
+            border: 1px solid rgba(216, 180, 108, 0.35);
             transition: background-color 0.2s ease, color 0.2s ease;
         }
 
         .back-link:hover,
         .back-link:focus-visible {
-            background-color: var(--accent-color);
-            color: #ffffff;
+            background-color: #D8B46C;
+            color: #161210;
         }
 
         .print-btn {
-            background-color: var(--accent-light);
-            color: white;
+            background-color: #D8B46C;
+            color: #161210;
             border: none;
-            padding: 12px 26px;
+            padding: 10px 22px;
             font-family: var(--font-body);
-            font-size: 0.95rem;
-            font-weight: 500;
+            font-size: 0.9rem;
+            font-weight: 600;
             border-radius: 999px;
             cursor: pointer;
-            box-shadow: 0 8px 20px rgba(47, 47, 228, 0.25);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
             transition: transform 0.2s ease, background-color 0.2s ease;
+        }
+
+        .print-btn.secondary {
+            background: transparent;
+            color: #FAF7F2;
+            border: 1px solid rgba(250, 247, 242, 0.3);
         }
 
         .print-btn:hover,
         .print-btn:focus-visible {
-            transform: translateY(-2px);
-            background-color: var(--accent-color);
+            transform: translateY(-1px);
+            background-color: #E7C887;
+            color: #161210;
         }
 
         .resume-page {
@@ -94,7 +111,7 @@
             width: 210mm;
             min-height: 297mm;
             padding: 15mm 20mm;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            box-shadow: 0 20px 55px rgba(0, 0, 0, 0.45);
             position: relative;
         }
 
@@ -117,9 +134,9 @@
         }
 
         .header-left h2 {
-            font-weight: 400;
-            font-size: 1.1rem;
-            color: var(--accent-light);
+            font-weight: 500;
+            font-size: 1rem;
+            color: var(--accent-gold);
             margin: 0;
             letter-spacing: 2px;
             text-transform: uppercase;
@@ -138,15 +155,15 @@
         }
 
         .header-right a:hover {
-            color: var(--accent-light);
+            color: var(--accent-gold);
             text-decoration: underline;
         }
 
         .section-title {
             font-family: var(--font-heading);
-            font-size: 1.2rem;
+            font-size: 1.18rem;
             color: var(--accent-color);
-            border-bottom: 1px solid #ddd;
+            border-bottom: 1px solid #DFD5C6;
             padding-bottom: 5px;
             margin-top: 15px;
             margin-bottom: 12px;
@@ -164,6 +181,8 @@
             line-height: 1.5;
             font-style: italic;
             margin: 0;
+            border-left: 2.5px solid var(--accent-gold);
+            padding-left: 12px;
         }
 
         .grid-container {
@@ -183,7 +202,7 @@
         }
 
         .item .date {
-            color: var(--accent-light);
+            color: var(--accent-rose);
             font-size: 0.8rem;
             font-weight: 600;
             margin-bottom: 4px;
@@ -194,7 +213,7 @@
             margin: 0;
             font-size: 0.85rem;
             color: var(--text-secondary);
-            line-height: 1.4;
+            line-height: 1.44;
         }
 
         .skills-list {
@@ -215,7 +234,7 @@
             content: "•";
             position: absolute;
             left: 0;
-            color: var(--accent-light);
+            color: var(--accent-gold);
             font-weight: bold;
         }
 
@@ -223,32 +242,23 @@
             body {
                 padding: 12px;
             }
-
-            .action-bar {
-                flex-wrap: wrap;
-            }
-
             .resume-page {
                 width: 100%;
                 min-height: auto;
                 padding: 24px 20px;
                 border-radius: 12px;
             }
-
             header {
                 flex-direction: column;
                 align-items: flex-start;
                 gap: 12px;
             }
-
             .header-left h1 {
                 font-size: 2.1rem;
             }
-
             .header-right {
                 text-align: left;
             }
-
             .grid-container {
                 grid-template-columns: 1fr;
                 gap: 20px;
@@ -291,7 +301,10 @@
 <body>
     <div class="action-bar">
         <a href="index.html" class="back-link">&larr; Back to Portfolio</a>
-        <button type="button" class="print-btn" onclick="window.print()">Print / Save PDF</button>
+        <div class="action-group">
+            <a href="portfolios/H-Pooja-Complete-Master-Portfolio-2026.pdf" download class="print-btn secondary">Download Portfolio PDF</a>
+            <button type="button" class="print-btn" onclick="window.print()">Print / Save Resume PDF</button>
+        </div>
     </div>
 
     <main class="resume-page">
@@ -303,14 +316,15 @@
             <div class="header-right">
                 <a href="mailto:h.pooja2002pj@gmail.com">h.pooja2002pj@gmail.com</a><br>
                 <a href="tel:+919087470744">+91 9087470744</a><br>
-                Chennai, Tamil Nadu, India
+                Chennai, Tamil Nadu, India<br>
+                <a href="https://a-generative-slice.github.io/portfolio-pooja/">a-generative-slice.github.io/portfolio-pooja</a>
             </div>
         </header>
 
         <section class="objective">
             <h2 class="section-title">Career Objective</h2>
             <p>
-                "Looking for a position that could build on my skills and provide me ample scope for growth and contribute to the organization's goals by effectively using my conceptual skills and knowledge. I am seeking a Professorial role to share my comprehensive industry experience with aspiring students."
+                "Dedicated fashion professional with 6+ years of boutique leadership, cinema costume design, and NIFT Chennai lab mentorship seeking an academic Professorial role to impart hands-on craft mastery—from heritage embroidery and bespoke garment construction to textile science and modern studio operations."
             </p>
         </section>
 
@@ -354,16 +368,16 @@
             <div class="right-col">
                 <h2 class="section-title">Core Skills</h2>
                 <ul class="skills-list">
-                    <li>Fabric Knowledge</li>
+                    <li>Fabric Knowledge &amp; Textile Science</li>
                     <li>Customer Handling Technique</li>
                     <li>Sewing Technology Skill</li>
-                    <li>Printing &amp; Painting Skills</li>
+                    <li>Printing &amp; Fabric Painting Skills</li>
                     <li>Advanced Machine Embroidery</li>
-                    <li>Hand Embroidery</li>
+                    <li>Hand Embroidery (Zardosi &amp; Hoop)</li>
                     <li>Boutique Management</li>
                     <li>Fashion Illustration</li>
-                    <li>Saree Draping</li>
-                    <li>Pattern Making</li>
+                    <li>Saree Pre-Pleating &amp; Draping</li>
+                    <li>Pattern Making &amp; Construction</li>
                     <li>Fast Learner</li>
                     <li>Good Communicator</li>
                 </ul>

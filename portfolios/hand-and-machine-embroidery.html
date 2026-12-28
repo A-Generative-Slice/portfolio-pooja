@@ -1,0 +1,1960 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="H. Pooja — Portfolio Monograph Vol. 01: Hand &amp; Machine Embroidery. Original studio plates, plain-English craft anatomy, market analysis, and the psychology of stitched art.">
+    <title>H. Pooja | Vol. 01 — Hand &amp; Machine Embroidery Portfolio</title>
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Outfit:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Atelier Linen & Obsidian Gold Palette (Radix Sand + Gold + Rosewood logic) */
+            --paper: #FAF7F2;
+            --paper-elevated: #FFFFFF;
+            --paper-sand: #F1EAE0;
+            --paper-sand-deep: #E7DDD0;
+            --obsidian: #161210;
+            --obsidian-soft: #221C19;
+            --ink: #181411;
+            --ink-body: #3A332C;
+            --ink-muted: #6C6156;
+            --rule: #DFD5C6;
+            --rule-dark: rgba(212, 175, 106, 0.28);
+            --gold-text: #8C6219;      /* 5.2:1 on #FAF7F2 */
+            --gold-bright: #D4AF6A;    /* 8.8:1 on #161210 */
+            --gold-tint: #F7EFE0;
+            --rosewood: #7C2D47;       /* Pulled from Plate 02 woven blossoms */
+            --rosewood-tint: #F7ECEF;
+            --sage: #3D5B4C;
+            --sage-tint: #EDF3EF;
+
+            --font-display: 'Playfair Display', Georgia, serif;
+            --font-sans: 'Outfit', system-ui, sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-print-color-adjust: exact !important;
+            print-color-adjust: exact !important;
+        }
+
+        @page {
+            size: A4 portrait;
+            margin: 0;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: #2B2521;
+            color: var(--ink-body);
+            line-height: 1.58;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 24px 16px 60px;
+            gap: 24px;
+        }
+
+        /* Screen-only Action Toolbar */
+        .screen-toolbar {
+            width: 210mm;
+            max-width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            background: rgba(22, 18, 16, 0.92);
+            border: 1px solid rgba(212, 175, 106, 0.35);
+            border-radius: 999px;
+            padding: 10px 16px;
+            color: var(--paper);
+            position: sticky;
+            top: 14px;
+            z-index: 100;
+            backdrop-filter: blur(12px);
+        }
+
+        .toolbar-meta {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.85rem;
+        }
+
+        .toolbar-back {
+            color: var(--gold-bright);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 6px 12px;
+            border-radius: 999px;
+            border: 1px solid rgba(212, 175, 106, 0.3);
+        }
+
+        .toolbar-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .toolbar-btn {
+            background: var(--gold-bright);
+            color: var(--obsidian);
+            border: none;
+            padding: 8px 18px;
+            border-radius: 999px;
+            font-family: var(--font-sans);
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .toolbar-btn.secondary {
+            background: transparent;
+            color: var(--paper);
+            border: 1px solid rgba(250, 247, 242, 0.28);
+        }
+
+        /* Strict A4 Page Container */
+        .page {
+            width: 210mm;
+            height: 297mm;
+            background: var(--paper);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 22px 60px rgba(0, 0, 0, 0.45);
+            display: flex;
+            flex-direction: column;
+            page-break-after: always;
+            break-after: page;
+        }
+
+        .page:last-of-type {
+            page-break-after: auto;
+            break-after: auto;
+        }
+
+        .page-dark {
+            background: var(--obsidian);
+            color: var(--paper);
+        }
+
+        /* Running Editorial Header & Footer */
+        .running-header {
+            padding: 11mm 16mm 4mm;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 0.6pt solid var(--rule);
+            margin: 0 16mm;
+            padding-left: 0;
+            padding-right: 0;
+            flex-shrink: 0;
+        }
+
+        .page-dark .running-header {
+            border-bottom-color: var(--rule-dark);
+        }
+
+        .rh-left, .rh-right {
+            font-family: var(--font-mono);
+            font-size: 7.2pt;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--ink-muted);
+        }
+
+        .page-dark .rh-left, .page-dark .rh-right {
+            color: rgba(250, 247, 242, 0.58);
+        }
+
+        .rh-accent {
+            color: var(--gold-text);
+            font-weight: 500;
+        }
+
+        .page-dark .rh-accent {
+            color: var(--gold-bright);
+        }
+
+        .page-body {
+            flex: 1;
+            padding: 6.5mm 16mm 4.5mm;
+            display: flex;
+            flex-direction: column;
+            min-height: 0;
+        }
+
+        .running-footer {
+            margin: 0 16mm 8.5mm;
+            padding-top: 3.5mm;
+            border-top: 0.6pt solid var(--rule);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        .page-dark .running-footer {
+            border-top-color: var(--rule-dark);
+        }
+
+        .rf-text {
+            font-family: var(--font-mono);
+            font-size: 7pt;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--ink-muted);
+        }
+
+        .page-dark .rf-text {
+            color: rgba(250, 247, 242, 0.52);
+        }
+
+        /* Shared Typography Utilities */
+        .eyebrow {
+            font-family: var(--font-mono);
+            font-size: 7.5pt;
+            font-weight: 500;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--gold-text);
+            margin-bottom: 2.5mm;
+            display: inline-block;
+        }
+
+        .page-dark .eyebrow {
+            color: var(--gold-bright);
+        }
+
+        h1, h2, h3 {
+            font-family: var(--font-display);
+            color: var(--ink);
+            font-weight: 500;
+        }
+
+        .page-dark h1, .page-dark h2, .page-dark h3 {
+            color: var(--paper);
+        }
+
+        .section-title {
+            font-size: 22pt;
+            line-height: 1.14;
+            letter-spacing: -0.015em;
+            margin-bottom: 3mm;
+        }
+
+        .section-title em {
+            font-style: italic;
+            color: var(--gold-text);
+        }
+
+        .page-dark .section-title em {
+            color: var(--gold-bright);
+        }
+
+        .lead {
+            font-size: 10.5pt;
+            line-height: 1.56;
+            color: var(--ink-body);
+            font-weight: 400;
+        }
+
+        .copy {
+            font-size: 8.85pt;
+            line-height: 1.5;
+            color: var(--ink-body);
+        }
+
+        .copy + .copy {
+            margin-top: 2.2mm;
+        }
+
+        .pull-quote {
+            font-family: var(--font-display);
+            font-style: italic;
+            font-size: 10.6pt;
+            line-height: 1.38;
+            color: var(--ink);
+            border-left: 2.2pt solid var(--gold-text);
+            padding: 1mm 0 1mm 4mm;
+            margin: 2.2mm 0;
+        }
+
+        .pill {
+            display: inline-flex;
+            align-items: center;
+            font-family: var(--font-mono);
+            font-size: 6.7pt;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            padding: 1.2mm 2.8mm;
+            border-radius: 2pt;
+            background: var(--paper-sand);
+            color: var(--ink);
+            border: 0.5pt solid var(--rule);
+        }
+
+        .pill-rose {
+            background: var(--rosewood-tint);
+            color: var(--rosewood);
+            border-color: rgba(124, 45, 71, 0.22);
+        }
+
+        .pill-gold {
+            background: var(--gold-tint);
+            color: var(--gold-text);
+            border-color: rgba(140, 98, 25, 0.28);
+        }
+
+        /* =========================================================
+           PAGE 1: LUXURY EDITORIAL COVER
+        ========================================================= */
+        .cover-page {
+            background: #EAE2D6;
+            position: relative;
+        }
+
+        .cover-bg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 45%;
+            z-index: 1;
+        }
+
+        .cover-top-wash {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 118mm;
+            background: linear-gradient(
+                to bottom,
+                rgba(250, 247, 242, 0.94) 0%,
+                rgba(250, 247, 242, 0.84) 55%,
+                rgba(250, 247, 242, 0.0) 100%
+            );
+            z-index: 2;
+        }
+
+        .cover-content {
+            position: relative;
+            z-index: 3;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            height: 100%;
+        }
+
+        .cover-header {
+            padding: 13mm 16mm 0;
+        }
+
+        .cover-topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 4mm;
+            border-bottom: 0.7pt solid rgba(24, 20, 17, 0.22);
+            margin-bottom: 8mm;
+        }
+
+        .cover-brand {
+            font-family: var(--font-display);
+            font-size: 13pt;
+            font-weight: 600;
+            color: var(--ink);
+            letter-spacing: 0.02em;
+        }
+
+        .cover-vol {
+            font-family: var(--font-mono);
+            font-size: 7.5pt;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--gold-text);
+            font-weight: 500;
+        }
+
+        .cover-kicker {
+            font-family: var(--font-mono);
+            font-size: 8pt;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: var(--gold-text);
+            margin-bottom: 3mm;
+        }
+
+        .cover-title {
+            font-family: var(--font-display);
+            font-size: 40pt;
+            line-height: 1.02;
+            letter-spacing: -0.02em;
+            color: var(--ink);
+            font-weight: 500;
+        }
+
+        .cover-title em {
+            font-style: italic;
+            font-weight: 400;
+            color: var(--rosewood);
+        }
+
+        .cover-caption-tag {
+            align-self: flex-end;
+            margin-right: 16mm;
+            margin-bottom: 4mm;
+            background: rgba(22, 18, 16, 0.78);
+            color: var(--paper);
+            padding: 1.5mm 3.5mm;
+            border-radius: 2pt;
+            font-family: var(--font-mono);
+            font-size: 6.5pt;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            border: 0.5pt solid rgba(212, 175, 106, 0.4);
+        }
+
+        .cover-bottom-band {
+            background: var(--obsidian);
+            color: var(--paper);
+            padding: 9mm 16mm 10mm;
+            border-top: 1.4pt solid var(--gold-bright);
+        }
+
+        .cover-hook {
+            font-family: var(--font-display);
+            font-style: italic;
+            font-size: 13pt;
+            line-height: 1.42;
+            color: var(--paper);
+            margin-bottom: 6mm;
+            max-width: 170mm;
+        }
+
+        .cover-hook span {
+            color: var(--gold-bright);
+        }
+
+        .cover-meta-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 6mm;
+            padding-top: 4.5mm;
+            border-top: 0.5pt solid rgba(250, 247, 242, 0.18);
+        }
+
+        .cover-meta-item .meta-label {
+            font-family: var(--font-mono);
+            font-size: 6.5pt;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--gold-bright);
+            display: block;
+            margin-bottom: 1mm;
+        }
+
+        .cover-meta-item .meta-val {
+            font-size: 8.5pt;
+            color: rgba(250, 247, 242, 0.9);
+            font-weight: 300;
+        }
+
+        /* =========================================================
+           PAGE 2: DESIGNER INTRODUCTION & THE HUMAN HOOK
+        ========================================================= */
+        .intro-grid {
+            display: grid;
+            grid-template-columns: 62mm 1fr;
+            gap: 9mm;
+            align-items: start;
+            margin-top: 2mm;
+        }
+
+        .portrait-card {
+            background: var(--paper-elevated);
+            border: 0.6pt solid var(--rule);
+            padding: 3.5mm;
+            border-radius: 3pt;
+        }
+
+        .portrait-card img {
+            width: 100%;
+            height: 68mm;
+            object-fit: cover;
+            object-position: center top;
+            display: block;
+            border-radius: 1.5pt;
+        }
+
+        .portrait-caption {
+            padding-top: 3.2mm;
+        }
+
+        .portrait-name {
+            font-family: var(--font-display);
+            font-size: 13pt;
+            color: var(--ink);
+            margin-bottom: 1mm;
+        }
+
+        .portrait-role {
+            font-family: var(--font-mono);
+            font-size: 6.8pt;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--gold-text);
+            margin-bottom: 3mm;
+        }
+
+        .stat-list {
+            border-top: 0.5pt solid var(--rule);
+            padding-top: 2.8mm;
+            display: flex;
+            flex-direction: column;
+            gap: 2.2mm;
+        }
+
+        .stat-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 8pt;
+            border-bottom: 0.4pt dotted var(--rule);
+            padding-bottom: 1.5mm;
+        }
+
+        .stat-row:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .stat-k {
+            color: var(--ink-muted);
+        }
+
+        .stat-v {
+            color: var(--ink);
+            font-weight: 500;
+            text-align: right;
+        }
+
+        .intro-story h2 {
+            font-size: 18pt;
+            line-height: 1.14;
+            margin-bottom: 2mm;
+        }
+
+        .plain-box {
+            background: var(--paper-sand);
+            border-left: 2.5pt solid var(--rosewood);
+            padding: 3mm 4.2mm;
+            margin-top: 2.6mm;
+            border-radius: 0 3pt 3pt 0;
+        }
+
+        .plain-box-title {
+            font-family: var(--font-mono);
+            font-size: 6.8pt;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--rosewood);
+            margin-bottom: 1.2mm;
+            font-weight: 500;
+        }
+
+        .audience-strip {
+            margin-top: auto;
+            padding-top: 2.5mm;
+        }
+
+        .audience-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 3.5mm;
+            margin-top: 1.6mm;
+        }
+
+        .audience-card {
+            background: var(--paper-elevated);
+            border: 0.6pt solid var(--rule);
+            border-top: 2pt solid var(--gold-text);
+            padding: 2.8mm 3.4mm;
+            border-radius: 2pt;
+        }
+
+        .audience-card h4 {
+            font-family: var(--font-display);
+            font-size: 10pt;
+            color: var(--ink);
+            margin-bottom: 1mm;
+        }
+
+        .audience-card p {
+            font-size: 7.7pt;
+            line-height: 1.42;
+            color: var(--ink-body);
+        }
+
+        /* =========================================================
+           PAGE 3: CRAFT ANATOMY — PLAIN-ENGLISH VISUAL DECODER
+        ========================================================= */
+        .flatlay-frame {
+            background: var(--paper-elevated);
+            border: 0.6pt solid var(--rule);
+            padding: 2.4mm;
+            border-radius: 3pt;
+            margin-top: 1.6mm;
+            margin-bottom: 3.2mm;
+        }
+
+        .flatlay-frame img {
+            width: 100%;
+            height: 52mm;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+            border-radius: 1.5pt;
+        }
+
+        .flatlay-cap {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 1.8mm;
+            font-family: var(--font-mono);
+            font-size: 6.5pt;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--ink-muted);
+        }
+
+        .anatomy-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 2.6mm;
+            margin-bottom: 3.4mm;
+        }
+
+        .anatomy-item {
+            background: var(--paper-elevated);
+            border: 0.6pt solid var(--rule);
+            border-radius: 2.5pt;
+            padding: 2.6mm 2.6mm;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .anatomy-num {
+            font-family: var(--font-mono);
+            font-size: 7.2pt;
+            font-weight: 500;
+            color: var(--gold-text);
+            border-bottom: 0.5pt solid var(--rule);
+            padding-bottom: 1mm;
+            margin-bottom: 1.4mm;
+        }
+
+        .anatomy-item h4 {
+            font-family: var(--font-display);
+            font-size: 9pt;
+            line-height: 1.2;
+            color: var(--ink);
+            margin-bottom: 1.3mm;
+        }
+
+        .anatomy-item p {
+            font-size: 7.3pt;
+            line-height: 1.38;
+            color: var(--ink-body);
+        }
+
+        .compare-box {
+            margin-top: auto;
+            background: var(--obsidian);
+            color: var(--paper);
+            border-radius: 3pt;
+            padding: 3.8mm 5mm;
+        }
+
+        .compare-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 2.4mm;
+            border-bottom: 0.5pt solid var(--rule-dark);
+            padding-bottom: 1.8mm;
+        }
+
+        .compare-header h3 {
+            font-family: var(--font-display);
+            font-size: 12pt;
+            color: var(--paper);
+        }
+
+        .compare-header span {
+            font-family: var(--font-mono);
+            font-size: 6.5pt;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--gold-bright);
+        }
+
+        .compare-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 7.6pt;
+        }
+
+        .compare-table th {
+            text-align: left;
+            font-family: var(--font-mono);
+            font-size: 6.5pt;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--gold-bright);
+            padding: 1.2mm 2.5mm 1.8mm 0;
+            border-bottom: 0.5pt solid rgba(250, 247, 242, 0.16);
+        }
+
+        .compare-table td {
+            padding: 1.7mm 2.5mm 1.7mm 0;
+            vertical-align: top;
+            border-bottom: 0.4pt solid rgba(250, 247, 242, 0.1);
+            color: rgba(250, 247, 242, 0.88);
+            line-height: 1.38;
+        }
+
+        .compare-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .compare-table td:first-child {
+            font-weight: 500;
+            color: var(--paper);
+            width: 20%;
+        }
+
+        /* =========================================================
+           PAGES 4 & 5: SIDE-BY-SIDE ORIGINAL STUDIO PLATES
+        ========================================================= */
+        .plate-split {
+            display: grid;
+            grid-template-columns: 88mm 1fr;
+            gap: 8mm;
+            flex: 1;
+            min-height: 0;
+            margin-top: 1.5mm;
+        }
+
+        .plate-split.reversed {
+            grid-template-columns: 1fr 84mm;
+        }
+
+        .plate-photo-col {
+            display: flex;
+            flex-direction: column;
+            gap: 3.5mm;
+        }
+
+        .artwork-frame {
+            background: var(--paper-elevated);
+            border: 0.6pt solid var(--rule);
+            padding: 3.2mm;
+            border-radius: 3pt;
+        }
+
+        .artwork-frame img {
+            width: 100%;
+            height: 112mm;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+            border-radius: 1.5pt;
+        }
+
+        .artwork-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 2.5mm;
+            font-family: var(--font-mono);
+            font-size: 6.5pt;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--ink-muted);
+        }
+
+        .spec-card {
+            background: var(--paper-sand);
+            border: 0.6pt solid var(--rule);
+            border-radius: 3pt;
+            padding: 3.8mm 4.2mm;
+            flex: 1;
+        }
+
+        .spec-card-title {
+            font-family: var(--font-mono);
+            font-size: 6.8pt;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--gold-text);
+            margin-bottom: 2.2mm;
+            font-weight: 500;
+        }
+
+        .spec-row {
+            display: flex;
+            flex-direction: column;
+            padding: 1.6mm 0;
+            border-bottom: 0.4pt solid var(--rule);
+        }
+
+        .spec-row:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .spec-label {
+            font-family: var(--font-mono);
+            font-size: 6.3pt;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--ink-muted);
+        }
+
+        .spec-value {
+            font-size: 8.2pt;
+            color: var(--ink);
+            font-weight: 400;
+            line-height: 1.38;
+        }
+
+        .plate-story-col {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .plate-badge-row {
+            display: flex;
+            gap: 1.8mm;
+            flex-wrap: wrap;
+            margin-bottom: 2.4mm;
+        }
+
+        .plate-title {
+            font-family: var(--font-display);
+            font-size: 18pt;
+            line-height: 1.14;
+            color: var(--ink);
+            margin-bottom: 2.6mm;
+        }
+
+        .story-subhead {
+            font-family: var(--font-mono);
+            font-size: 6.8pt;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--gold-text);
+            margin-top: 2.8mm;
+            margin-bottom: 1.2mm;
+            font-weight: 500;
+        }
+
+        .psych-callout {
+            margin-top: auto;
+            background: var(--obsidian);
+            color: var(--paper);
+            border-radius: 3pt;
+            padding: 3.6mm 4.5mm;
+            border-left: 3pt solid var(--gold-bright);
+        }
+
+        .psych-callout .pc-tag {
+            font-family: var(--font-mono);
+            font-size: 6.4pt;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--gold-bright);
+            margin-bottom: 1.2mm;
+            display: block;
+        }
+
+        .psych-callout h4 {
+            font-family: var(--font-display);
+            font-size: 10.4pt;
+            color: var(--paper);
+            margin-bottom: 1.2mm;
+            font-weight: 500;
+        }
+
+        .psych-callout p {
+            font-size: 7.8pt;
+            line-height: 1.44;
+            color: rgba(250, 247, 242, 0.86);
+        }
+
+        /* =========================================================
+           PAGE 6: LANDSCAPE HERO PLATE 03 (TWIN DOVES)
+        ========================================================= */
+        .plate-hero-frame {
+            background: var(--paper-elevated);
+            border: 0.6pt solid var(--rule);
+            padding: 3.2mm;
+            border-radius: 3pt;
+            margin-top: 1.5mm;
+            margin-bottom: 5mm;
+        }
+
+        .plate-hero-frame img {
+            width: 100%;
+            height: 108mm;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+            border-radius: 1.5pt;
+        }
+
+        .plate-bottom-grid {
+            display: grid;
+            grid-template-columns: 1.25fr 0.75fr;
+            gap: 7mm;
+            flex: 1;
+            min-height: 0;
+        }
+
+        .plate-bottom-right {
+            display: flex;
+            flex-direction: column;
+            gap: 4mm;
+        }
+
+        /* =========================================================
+           PAGE 7: SUPPLY, DEMAND & PSYCHOLOGY OF THE ART
+        ========================================================= */
+        .sd-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5mm;
+            margin-top: 2.5mm;
+            margin-bottom: 5.5mm;
+        }
+
+        .sd-card {
+            border-radius: 3pt;
+            padding: 4.5mm 5mm;
+            border: 0.6pt solid var(--rule);
+        }
+
+        .sd-oversupply {
+            background: var(--paper-sand);
+            border-top: 2.2pt solid var(--ink-muted);
+        }
+
+        .sd-demand {
+            background: var(--paper-elevated);
+            border-top: 2.2pt solid var(--rosewood);
+        }
+
+        .sd-tag {
+            font-family: var(--font-mono);
+            font-size: 6.8pt;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            margin-bottom: 2mm;
+            display: block;
+            font-weight: 500;
+        }
+
+        .sd-oversupply .sd-tag { color: var(--ink-muted); }
+        .sd-demand .sd-tag { color: var(--rosewood); }
+
+        .sd-card h3 {
+            font-size: 13pt;
+            margin-bottom: 2.5mm;
+            line-height: 1.2;
+        }
+
+        .sd-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 2.2mm;
+        }
+
+        .sd-list li {
+            font-size: 8.3pt;
+            line-height: 1.46;
+            padding-left: 3.8mm;
+            position: relative;
+        }
+
+        .sd-list li::before {
+            content: "—";
+            position: absolute;
+            left: 0;
+            color: var(--gold-text);
+            font-weight: 600;
+        }
+
+        .niche-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 4mm;
+            margin-bottom: 5.5mm;
+        }
+
+        .niche-pill-card {
+            background: var(--gold-tint);
+            border: 0.6pt solid rgba(140, 98, 25, 0.25);
+            border-radius: 3pt;
+            padding: 3.5mm 4mm;
+        }
+
+        .niche-pill-card .np-num {
+            font-family: var(--font-mono);
+            font-size: 6.6pt;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--gold-text);
+            margin-bottom: 1mm;
+            display: block;
+        }
+
+        .niche-pill-card h4 {
+            font-family: var(--font-display);
+            font-size: 10pt;
+            color: var(--ink);
+            margin-bottom: 1.2mm;
+        }
+
+        .niche-pill-card p {
+            font-size: 7.8pt;
+            line-height: 1.44;
+            color: var(--ink-body);
+        }
+
+        .psych-section {
+            margin-top: auto;
+            background: var(--obsidian);
+            color: var(--paper);
+            border-radius: 3.5pt;
+            padding: 5.5mm 6mm;
+        }
+
+        .psych-section-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            border-bottom: 0.5pt solid var(--rule-dark);
+            padding-bottom: 2.5mm;
+            margin-bottom: 4mm;
+        }
+
+        .psych-section-top h3 {
+            font-size: 14.5pt;
+            color: var(--paper);
+        }
+
+        .psych-section-top h3 em {
+            color: var(--gold-bright);
+            font-style: italic;
+        }
+
+        .psych-section-top span {
+            font-family: var(--font-mono);
+            font-size: 6.7pt;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--gold-bright);
+        }
+
+        .psych-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4.5mm 6mm;
+        }
+
+        .psych-item h4 {
+            font-family: var(--font-display);
+            font-size: 10.2pt;
+            color: var(--gold-bright);
+            margin-bottom: 1.2mm;
+            font-weight: 500;
+        }
+
+        .psych-item p {
+            font-size: 8.1pt;
+            line-height: 1.48;
+            color: rgba(250, 247, 242, 0.86);
+        }
+
+        /* =========================================================
+           PAGE 8: SERIES ROADMAP & OBSIDIAN COLOPHON
+        ========================================================= */
+        .series-list {
+            display: flex;
+            flex-direction: column;
+            gap: 2.4mm;
+            margin-top: 2.5mm;
+            margin-bottom: 5mm;
+        }
+
+        .series-row {
+            display: grid;
+            grid-template-columns: 18mm 1fr 34mm;
+            gap: 5mm;
+            align-items: center;
+            padding: 3.2mm 4.2mm;
+            border-radius: 3pt;
+            border: 0.6pt solid rgba(250, 247, 242, 0.14);
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        .series-row.current {
+            border-color: var(--gold-bright);
+            background: rgba(212, 175, 106, 0.1);
+        }
+
+        .series-vol {
+            font-family: var(--font-mono);
+            font-size: 8pt;
+            letter-spacing: 0.14em;
+            color: var(--gold-bright);
+            font-weight: 500;
+        }
+
+        .series-info h4 {
+            font-family: var(--font-display);
+            font-size: 11.5pt;
+            color: var(--paper);
+            margin-bottom: 0.8mm;
+        }
+
+        .series-info p {
+            font-size: 8pt;
+            color: rgba(250, 247, 242, 0.72);
+            line-height: 1.38;
+        }
+
+        .series-status {
+            text-align: right;
+            font-family: var(--font-mono);
+            font-size: 6.8pt;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: rgba(250, 247, 242, 0.58);
+        }
+
+        .series-row.current .series-status {
+            color: var(--gold-bright);
+            font-weight: 500;
+        }
+
+        .cred-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 4mm;
+            margin-bottom: 5mm;
+        }
+
+        .cred-box {
+            border: 0.6pt solid rgba(250, 247, 242, 0.16);
+            border-top: 1.5pt solid var(--gold-bright);
+            padding: 3.6mm;
+            border-radius: 2.5pt;
+            background: rgba(255, 255, 255, 0.025);
+        }
+
+        .cred-box .cb-k {
+            font-family: var(--font-mono);
+            font-size: 6.5pt;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--gold-bright);
+            margin-bottom: 1.2mm;
+            display: block;
+        }
+
+        .cred-box h4 {
+            font-family: var(--font-display);
+            font-size: 10.5pt;
+            color: var(--paper);
+            margin-bottom: 1mm;
+        }
+
+        .cred-box p {
+            font-size: 7.8pt;
+            color: rgba(250, 247, 242, 0.74);
+            line-height: 1.44;
+        }
+
+        .closing-cta {
+            margin-top: auto;
+            background: var(--paper);
+            color: var(--ink);
+            border-radius: 3.5pt;
+            padding: 6mm 6.5mm;
+            display: grid;
+            grid-template-columns: 1.05fr 0.95fr;
+            gap: 5.5mm;
+            align-items: center;
+        }
+
+        .closing-cta h3 {
+            font-family: var(--font-display);
+            font-size: 18pt;
+            line-height: 1.15;
+            color: var(--ink);
+            margin-bottom: 2mm;
+        }
+
+        .closing-cta h3 em {
+            color: var(--rosewood);
+            font-style: italic;
+        }
+
+        .closing-cta p {
+            font-size: 8.6pt;
+            color: var(--ink-body);
+            line-height: 1.5;
+        }
+
+        .contact-stack {
+            border-left: 0.7pt solid var(--rule);
+            padding-left: 6mm;
+            display: flex;
+            flex-direction: column;
+            gap: 2.2mm;
+        }
+
+        .contact-line {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .contact-line span {
+            font-family: var(--font-mono);
+            font-size: 6.3pt;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--gold-text);
+        }
+
+        .contact-line a, .contact-line strong {
+            font-size: 7.7pt;
+            color: var(--ink);
+            text-decoration: none;
+            font-weight: 500;
+            white-space: nowrap;
+        }
+
+        @media print {
+            body {
+                background: none;
+                padding: 0;
+                gap: 0;
+                display: block;
+            }
+            .screen-toolbar {
+                display: none !important;
+            }
+            .page {
+                box-shadow: none;
+                margin: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="screen-toolbar">
+        <div class="toolbar-meta">
+            <a href="../index.html" class="toolbar-back">&larr; Portfolio Home</a>
+            <span><strong>Vol. 01:</strong> Hand &amp; Machine Embroidery (8-Page A4 Monograph)</span>
+        </div>
+        <div class="toolbar-actions">
+            <a href="H-Pooja-Hand-and-Machine-Embroidery-Portfolio.pdf" download class="toolbar-btn">Download PDF</a>
+            <button type="button" class="toolbar-btn secondary" onclick="window.print()">Print A4</button>
+        </div>
+    </div>
+
+    <!-- =================================================================
+         PAGE 1: COVER
+    ================================================================= -->
+    <section class="page cover-page">
+        <img src="assets/embroidery-atelier-cover.jpg" alt="Couture hand embroidery atelier table with antique gold beads and beechwood hoop" class="cover-bg">
+        <div class="cover-top-wash"></div>
+        <div class="cover-content">
+            <div class="cover-header">
+                <div class="cover-topbar">
+                    <div class="cover-brand">H. Pooja &mdash; Couture &amp; Costume Monograph</div>
+                    <div class="cover-vol">Volume 01 of 05 &bull; 2026 Edition</div>
+                </div>
+                <div class="cover-kicker">Specialization Dossier &bull; Craft, Story &amp; Market Value</div>
+                <h1 class="cover-title">Hand &amp; Machine<br><em>Embroidery</em></h1>
+            </div>
+
+            <div>
+                <div style="display:flex; justify-content:flex-end;">
+                    <span class="cover-caption-tag">Atelier Craft Study &bull; Original Studio Plates Inside</span>
+                </div>
+                <div class="cover-bottom-band">
+                    <p class="cover-hook">
+                        &ldquo;Most people see embroidery as decoration sewn on at the end. Spend one hour under a boutique lamp or a cinema camera, and you realize the truth: <span>embroidery is architecture built directly onto cloth.</span>&rdquo;
+                    </p>
+                    <div class="cover-meta-grid">
+                        <div class="cover-meta-item">
+                            <span class="meta-label">Designer &amp; Educator</span>
+                            <span class="meta-val">H. Pooja (Chennai, India)</span>
+                        </div>
+                        <div class="cover-meta-item">
+                            <span class="meta-label">Original Plates</span>
+                            <span class="meta-val">3 Verified Studio Works</span>
+                        </div>
+                        <div class="cover-meta-item">
+                            <span class="meta-label">Core Focus</span>
+                            <span class="meta-val">Beadwork, Hoop &amp; Satin Craft</span>
+                        </div>
+                        <div class="cover-meta-item">
+                            <span class="meta-label">Ideal For</span>
+                            <span class="meta-val">Faculty, Cinema &amp; Bridal Clients</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =================================================================
+         PAGE 2: ENHANCED INTRODUCTION & THE HUMAN HOOK
+    ================================================================= -->
+    <section class="page">
+        <header class="running-header">
+            <span class="rh-left">H. Pooja &mdash; <span class="rh-accent">Vol. 01: Hand &amp; Machine Embroidery</span></span>
+            <span class="rh-right">Introduction &amp; Philosophy</span>
+        </header>
+
+        <div class="page-body">
+            <div class="intro-grid">
+                <aside class="portrait-card">
+                    <img src="../displaypic.jpg" alt="Portrait of H. Pooja, Fashion Designer and Educator">
+                    <div class="portrait-caption">
+                        <div class="portrait-name">H. Pooja</div>
+                        <div class="portrait-role">Fashion Designer &amp; Educator</div>
+                        <div class="stat-list">
+                            <div class="stat-row">
+                                <span class="stat-k">Atelier Leadership</span>
+                                <span class="stat-v">6+ Years Boutique</span>
+                            </div>
+                            <div class="stat-row">
+                                <span class="stat-k">Academic Studio</span>
+                                <span class="stat-v">NIFT Chennai (Lab Asst.)</span>
+                            </div>
+                            <div class="stat-row">
+                                <span class="stat-k">Screen Credits</span>
+                                <span class="stat-v">Tamil Film Costumes</span>
+                            </div>
+                            <div class="stat-row">
+                                <span class="stat-k">Qualifications</span>
+                                <span class="stat-v">JBAS (2026) &bull; ATDC (2023)</span>
+                            </div>
+                            <div class="stat-row">
+                                <span class="stat-k">Base &amp; Languages</span>
+                                <span class="stat-v">Chennai &bull; EN / TA / HI</span>
+                            </div>
+                        </div>
+                    </div>
+                </aside>
+
+                <article class="intro-story">
+                    <span class="eyebrow">01 &bull; The Human Story Behind the Needle</span>
+                    <h2>Why I Still Trust a Needle <em>Before a Screen</em></h2>
+                    <p class="copy">
+                        Walk into any busy market in Chennai during wedding season and you will see thousands of glittering garments hanging under harsh tube lights. From ten feet away, they all shout for attention. Step two feet closer, run your thumb gently over the neckline, and half of them fail the test immediately: stiff plastic glue, loose threads waiting to snag a bride&rsquo;s hair, and flat prints trying hard to imitate handcraft.
+                    </p>
+                    <p class="copy">
+                        Over six years of running a custom boutique, assisting students inside the Fashion Design labs at NIFT Chennai, and dressing actors for regional cinema, I learned one simple rule that never breaks: <strong>cloth remembers how it was treated.</strong> When a stitch is placed with calm hands, balanced tension, and respect for how fabric falls on a human body, you do not need to be a fashion expert to feel the difference. Your eyes linger a second longer. Your fingers want to touch the texture.
+                    </p>
+                    <blockquote class="pull-quote">
+                        &ldquo;Anyone can buy shiny beads. Real craft is knowing exactly how much empty black silk to leave around them so every single pearl breathes.&rdquo;
+                    </blockquote>
+                    <p class="copy">
+                        This monograph is the first volume in my five-part portfolio series. I wrote it deliberately without stiff textbook jargon—so whether you are a university dean reviewing my teaching readiness, a film director looking for reliable costume execution, or a client commissioning a bridal piece, you can see <em>what</em> I make, <em>how</em> it works in plain words, and <em>why</em> this craft holds real value right now.
+                    </p>
+
+                    <div class="plain-box">
+                        <div class="plain-box-title">In Plain English: What Is &ldquo;Hand &amp; Machine Embroidery&rdquo;?</div>
+                        <p class="copy">
+                            Think of fabric as a quiet sheet of paper. <strong>Hand embroidery</strong> is sculpting directly onto that paper with needle, silk thread, pearls, and tiny metal coils—giving you soft 3D depth and one-of-a-kind warmth that no printer can fake. <strong>Machine embroidery</strong> is engineering precision—locking dense, repeatable curves and motifs at speed so borders and emblems survive decades of wear. Mastering <em>both</em> means I never force a slow hand stitch where a machine shines, and never cheapen an heirloom piece with a flat machine fill.
+                        </p>
+                    </div>
+                </article>
+            </div>
+
+            <div class="audience-strip">
+                <span class="eyebrow">Who This Dossier Solves Real Problems For</span>
+                <div class="audience-grid">
+                    <div class="audience-card">
+                        <h4>Colleges &amp; Design Faculty</h4>
+                        <p>Ready-to-teach lab mastery: students learn real hoop tension, swatch proofing, stitch geometry, and machine calibration—not just theory slides.</p>
+                    </div>
+                    <div class="audience-card">
+                        <h4>Cinema &amp; Costume Directors</h4>
+                        <p>Camera-tested swatch proofs built to catch warm lens light under 4K close-ups without shedding beads across long shooting schedules.</p>
+                    </div>
+                    <div class="audience-card">
+                        <h4>Bridal &amp; Couture Clients</h4>
+                        <p>Feather-balanced heirloom necklines, sleeves, and keepsake textile hoops tailored to skin tone, saree weave, and all-day comfort.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer class="running-footer">
+            <span class="rf-text">a-generative-slice.github.io/portfolio-pooja</span>
+            <span class="rf-text">Page 02 / 08</span>
+        </footer>
+    </section>
+
+    <!-- =================================================================
+         PAGE 3: PLAIN-ENGLISH CRAFT ANATOMY
+    ================================================================= -->
+    <section class="page">
+        <header class="running-header">
+            <span class="rh-left">H. Pooja &mdash; <span class="rh-accent">Vol. 01: Hand &amp; Machine Embroidery</span></span>
+            <span class="rh-right">Craft Anatomy &mdash; Zero-Jargon Guide</span>
+        </header>
+
+        <div class="page-body">
+            <span class="eyebrow">02 &bull; The Beginner-Friendly Visual Decoder</span>
+            <h2 class="section-title">Five Tools That Turn Plain Cloth Into <em>Living Texture</em></h2>
+            <p class="lead">
+                You do not need a fashion degree to spot master embroidery. Every piece in this portfolio starts from the five simple physical elements laid out below—bridging centuries-old Indian handcraft with modern studio machinery.
+            </p>
+
+            <div class="flatlay-frame">
+                <img src="assets/embroidery-craft-flatlay.jpg" alt="Overhead flat-lay of five embroidery craft clusters from Aari needle to machine presser foot">
+                <div class="flatlay-cap">
+                    <span>Atelier Tool Study &bull; Left to Right: Hand Tradition to Machine Precision</span>
+                    <span>Elements 01 &mdash; 05</span>
+                </div>
+            </div>
+
+            <div class="anatomy-grid">
+                <div class="anatomy-item">
+                    <div class="anatomy-num">01 / NEEDLES</div>
+                    <h4>Aari Hook &amp; Hand Needles</h4>
+                    <p>An Aari needle has a microscopic notch at its tip—like a pen that draws continuous chain stitches across taut silk, letting curves flow smoothly without lifting thread.</p>
+                </div>
+                <div class="anatomy-item">
+                    <div class="anatomy-num">02 / METALLICS</div>
+                    <h4>Zardosi &amp; Gold Beads</h4>
+                    <p>Dabka coils are springy metal tubes snipped by hand; gold beads are stitched one by one. Because they sit curved off the cloth, they catch candlelight from every angle.</p>
+                </div>
+                <div class="anatomy-item">
+                    <div class="anatomy-num">03 / COLOR &amp; RELIEF</div>
+                    <h4>Pearls &amp; Silk Floss</h4>
+                    <p>Matte embroidery floss builds soft painterly petals and stems, while ivory pearls add cool, raised sculptural contrast that feels cool and substantial to the touch.</p>
+                </div>
+                <div class="anatomy-item">
+                    <div class="anatomy-num">04 / PROOFING</div>
+                    <h4>Swatch &amp; Wooden Hoop</h4>
+                    <p>Before ever touching an expensive bridal saree, a disciplined designer tests motifs on a pinking-sheared swatch stretched drum-tight in wood to prevent cloth puckering.</p>
+                </div>
+                <div class="anatomy-item">
+                    <div class="anatomy-num">05 / PRECISION</div>
+                    <h4>Machine Foot &amp; Bobbin</h4>
+                    <p>When a garment needs uniform logos, high-density satin edges, or multi-piece production speed, calibrated machine tension locks thousands of stitches cleanly.</p>
+                </div>
+            </div>
+
+            <div class="compare-box">
+                <div class="compare-header">
+                    <h3>Hand vs. Machine: Knowing When to Choose Each</h3>
+                    <span>The Hybrid Studio Decision Matrix</span>
+                </div>
+                <table class="compare-table">
+                    <thead>
+                        <tr>
+                            <th>Dimension</th>
+                            <th>Heritage Hand Embroidery</th>
+                            <th>Precision Machine Embroidery</th>
+                            <th>H. Pooja&rsquo;s Studio Standard</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Visual Depth</td>
+                            <td>Organic 3D height—pearls, bullion coils, and textured knots cast real micro-shadows.</td>
+                            <td>Crisp, flat-to-medium satin sheen with mathematical stitch spacing.</td>
+                            <td>Combine hand focal clusters with crisp structural outlines so pieces feel rich yet light.</td>
+                        </tr>
+                        <tr>
+                            <td>Best Use Case</td>
+                            <td>Bridal blouses, cinema hero costumes, bespoke heirloom necklines, keepsake hoops.</td>
+                            <td>Monograms, structured borders, uniform team/label emblems, multi-costume continuity.</td>
+                            <td>Match method to budget, camera distance, and wear frequency—never over-sell or cut corners.</td>
+                        </tr>
+                        <tr>
+                            <td>Common Failure</td>
+                            <td>Loose knots on the reverse side that scratch skin or unravel after one dry-clean.</td>
+                            <td>Stiff cardboard backing or puckered fabric when bobbin tension is poorly calibrated.</td>
+                            <td>Every piece passes a reverse-side smoothness check and drum-tension test before finishing.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <footer class="running-footer">
+            <span class="rf-text">a-generative-slice.github.io/portfolio-pooja</span>
+            <span class="rf-text">Page 03 / 08</span>
+        </footer>
+    </section>
+
+    <!-- =================================================================
+         PAGE 4: ORIGINAL STUDIO PLATE 01 (img_8.jpeg)
+    ================================================================= -->
+    <section class="page">
+        <header class="running-header">
+            <span class="rh-left">H. Pooja &mdash; <span class="rh-accent">Original Studio Plate 01</span></span>
+            <span class="rh-right">Couture Swatch Proofing &amp; Beadwork</span>
+        </header>
+
+        <div class="page-body">
+            <div class="plate-split">
+                <div class="plate-photo-col">
+                    <div class="artwork-frame">
+                        <img src="../img_8.jpeg" alt="Original black cotton-silk swatch with antique gold beadwork, ivory pearl flowers, and chain-stitch foliage by H. Pooja">
+                        <div class="artwork-meta">
+                            <span>Original Plate 01</span>
+                            <span>Archive Ref: img_8</span>
+                        </div>
+                    </div>
+                    <div class="spec-card">
+                        <div class="spec-card-title">Technical Craft Specifications</div>
+                        <div class="spec-row">
+                            <span class="spec-label">Base Textile</span>
+                            <span class="spec-value">Jet-black woven cotton-silk proof swatch (pinking-sheared anti-fray border)</span>
+                        </div>
+                        <div class="spec-row">
+                            <span class="spec-label">Stitch Architecture</span>
+                            <span class="spec-value">Continuous bead couching, spiral volute curves, ivory chain &amp; stem outline</span>
+                        </div>
+                        <div class="spec-row">
+                            <span class="spec-label">Materials</span>
+                            <span class="spec-value">Antique gold seed beads (moti), 6-petal ivory glass pearls, white cotton-silk floss</span>
+                        </div>
+                        <div class="spec-row">
+                            <span class="spec-label">Real-World Application</span>
+                            <span class="spec-value">Bridal blouse back motifs, velvet sleeve borders, period cinema costumes</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="plate-story-col">
+                    <div class="plate-badge-row">
+                        <span class="pill pill-gold">Original Work</span>
+                        <span class="pill pill-rose">Couture Swatch Proof</span>
+                        <span class="pill">3D Bead &amp; Pearl Relief</span>
+                    </div>
+                    <h2 class="plate-title">Midnight &amp; Gold: The Discipline of Stopping Before Too Much</h2>
+
+                    <p class="copy">
+                        Notice the zigzag edges around this matte black square. Those are cut with pinking shears—the universal trademark of a real couture swatch proof. Before any responsible designer risks a ₹50,000 Kanchipuram blouse piece or a film heroine&rsquo;s costume, they prove every curve, bead spacing, and weight balance right here on raw black cloth.
+                    </p>
+                    <p class="copy">
+                        Follow the visual rhythm from the bottom left upward. Tight loops of antique-gold beads coil into a sturdy vine that climbs like living metalwork. Twice along the branch, six luminous ivory pearls lock tightly around a ring of smaller gold beads—creating raised floral rosettes you can literally feel with your eyes closed.
+                    </p>
+
+                    <div class="story-subhead">Why Even a First-Time Viewer Feels the Luxury</div>
+                    <p class="copy">
+                        Look at the large open five-petal flower on the right and the crisp tulip-shaped leaves beside the vine. An amateur would have packed those petals full of heavy beads until the cloth sagged. Instead, they are drawn in whisper-thin ivory chain stitch around a single hollow ring of gold beads. That deliberate contrast—<strong>heavy sculptural pearls beside airy linework</strong>—creates instant depth without visual noise.
+                    </p>
+
+                    <div class="story-subhead">How It Solves a Real Client Problem</div>
+                    <p class="copy">
+                        Modern brides and film actresses often complain that heavy zardosi blouses feel like armor after two hours. By pairing lightweight ivory line-embroidery with concentrated pearl-and-gold focal points, this exact layout delivers royal camera presence at half the physical weight.
+                    </p>
+
+                    <div class="psych-callout">
+                        <span class="pc-tag">Psychological Artifact &bull; Contrast &amp; Perceived Value</span>
+                        <h4>Why Gold + Pearl on Black Signals Instant Authority</h4>
+                        <p>
+                            Human vision locks onto high luminance contrast within 200 milliseconds. Setting warm reflective gold and soft satin pearls against light-absorbing matte black mimics antique temple jewelry—subconsciously triggering feelings of ceremony, permanence, and heirloom dignity without shouting.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer class="running-footer">
+            <span class="rf-text">a-generative-slice.github.io/portfolio-pooja</span>
+            <span class="rf-text">Page 04 / 08</span>
+        </footer>
+    </section>
+
+    <!-- =================================================================
+         PAGE 5: ORIGINAL STUDIO PLATE 02 (img_3.jpeg)
+    ================================================================= -->
+    <section class="page">
+        <header class="running-header">
+            <span class="rh-left">H. Pooja &mdash; <span class="rh-accent">Original Studio Plate 02</span></span>
+            <span class="rh-right">Botanical Hoop Embroidery &amp; Rhythm</span>
+        </header>
+
+        <div class="page-body">
+            <div class="plate-split reversed">
+                <div class="plate-story-col">
+                    <div class="plate-badge-row">
+                        <span class="pill pill-gold">Original Work</span>
+                        <span class="pill pill-rose">Botanical Hoop Art</span>
+                        <span class="pill">Hand-Dyed Espresso Ground</span>
+                    </div>
+                    <h2 class="plate-title">A Quiet Meadow Stitched One Breath at a Time</h2>
+
+                    <p class="copy">
+                        If Plate 01 was about royal ceremony, this wooden hoop is about stillness. Look closely at the dark espresso cloth stretched inside the natural bamboo ring: organic charcoal dye bands ripple quietly near the top and base, almost like twilight soil and evening clouds.
+                    </p>
+                    <p class="copy">
+                        Across the lower curve, a single delicate stitched arc establishes a miniature hillside. Rising from that horizon are more than twenty slender mint-sage stems—no two standing at the same height or leaning at the exact same angle. Along every stalk, tiny lazy-daisy leaves tilt outward before opening into over thirty-five miniature blossoms, each built from a deep berry-crimson center cradled in soft ivory petals.
+                    </p>
+
+                    <div class="story-subhead">The Hidden Skill Most People Miss</div>
+                    <p class="copy">
+                        Anyone who has ever tried stitching long curved stems across an entire 10-inch hoop knows the trap: <strong>tension distortion.</strong> Pull the thread a fraction too tight on stem number twelve, and the whole meadow puckers inward like crumpled paper. Keeping thirty-five separate rosebuds crisp, airy, and perfectly flat on dark cloth requires steady rhythm—the exact hand control fashion students must master before tackling embroidered skirts or dupattas.
+                    </p>
+
+                    <div class="story-subhead">Why This Piece Matters for Academic &amp; Niche Markets</div>
+                    <p class="copy">
+                        In design universities, botanical hoops serve as the gold-standard bridge between fashion illustration and real textiles—teaching color temperature (warm rosewood + cool mint on earth brown), foreground-to-background spacing, and stitch economy. In the boutique market, heirloom textile hoops have surged as meaningful, frame-ready wedding and home gifts.
+                    </p>
+
+                    <div class="psych-callout">
+                        <span class="pc-tag">Psychological Artifact &bull; Slow Craft &amp; Emotional Calm</span>
+                        <h4>Why Organic Repetition Quiets a Crowded Mind</h4>
+                        <p>
+                            We spend our days scrolling through harsh glowing glass. Psychologists call natural curved repetition &ldquo;soft fascination&rdquo;—visual patterns that hold attention gently while lowering mental fatigue. Looking at thirty-five hand-formed blooms growing across dark earth cloth feels grounding because your brain recognizes genuine human patience inside every tiny petal.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="plate-photo-col">
+                    <div class="artwork-frame">
+                        <img src="../img_3.jpeg" alt="Original botanical wildflower meadow hoop embroidery on dark espresso hand-dyed fabric by H. Pooja">
+                        <div class="artwork-meta">
+                            <span>Original Plate 02</span>
+                            <span>Archive Ref: img_3</span>
+                        </div>
+                    </div>
+                    <div class="spec-card">
+                        <div class="spec-card-title">Technical Craft Specifications</div>
+                        <div class="spec-row">
+                            <span class="spec-label">Ground Textile</span>
+                            <span class="spec-value">Hand-dyed espresso cotton with subtle charcoal horizon banding</span>
+                        </div>
+                        <div class="spec-row">
+                            <span class="spec-label">Stitch Vocabulary</span>
+                            <span class="spec-value">Stem stitch stalks, detached chain (lazy-daisy) leaves, miniature rosebud clusters</span>
+                        </div>
+                        <div class="spec-row">
+                            <span class="spec-label">Color Story</span>
+                            <span class="spec-value">Pale mint-sage stems, berry-crimson centers, ivory outer petals</span>
+                        </div>
+                        <div class="spec-row">
+                            <span class="spec-label">Teaching &amp; Studio Value</span>
+                            <span class="spec-value">Tension control, botanical composition, slow-fashion textile art</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer class="running-footer">
+            <span class="rf-text">a-generative-slice.github.io/portfolio-pooja</span>
+            <span class="rf-text">Page 05 / 08</span>
+        </footer>
+    </section>
+
+    <!-- =================================================================
+         PAGE 6: ORIGINAL STUDIO PLATE 03 (img_7.jpeg)
+    ================================================================= -->
+    <section class="page">
+        <header class="running-header">
+            <span class="rh-left">H. Pooja &mdash; <span class="rh-accent">Original Studio Plate 03</span></span>
+            <span class="rh-right">Monochrome Satin-Stitch Discipline</span>
+        </header>
+
+        <div class="page-body">
+            <div class="plate-hero-frame">
+                <img src="../img_7.jpeg" alt="Original monochrome twin doves in flight satin-stitch embroidery hoop on cocoa brown fabric by H. Pooja">
+                <div class="artwork-meta">
+                    <span>Original Plate 03 &bull; High-Density Monochrome Satin Contour on Cocoa-Umber Cloth</span>
+                    <span>Archive Ref: img_7</span>
+                </div>
+            </div>
+
+            <div class="plate-bottom-grid">
+                <div>
+                    <div class="plate-badge-row">
+                        <span class="pill pill-gold">Original Work</span>
+                        <span class="pill pill-rose">Precision Satin Stitch</span>
+                        <span class="pill">Zero-Error Monochrome</span>
+                    </div>
+                    <h2 class="plate-title" style="font-size:18.5pt; margin-bottom:2.8mm;">No Beads, No Color Tricks &mdash; Just Pure Needle Discipline</h2>
+                    <p class="copy">
+                        Two white doves glide toward one another across smooth cocoa-brown cloth, held inside a single beechwood hoop crowned with a brass screw. Ask any seasoned embroidery instructor which work reveals a designer&rsquo;s true hand fastest, and they will skip the flashiest bridal piece and point straight to monochrome white-on-dark satin stitch.
+                    </p>
+                    <p class="copy">
+                        In the studio, we call this <strong>the lie detector.</strong> Without glittering pearls or five colors to distract the eye, every single stitch sits exposed against dark chocolate fabric. To form those clean, scalloped tail feathers and sharp wing notches, the thread has to lay side-by-side like piano keys—dense enough that zero brown fabric leaks through, yet smooth enough that curves never look jagged or pinched.
+                    </p>
+                    <p class="copy">
+                        That exact precision transfers directly to both <strong>high-end garment monograms</strong> and <strong>digitized machine embroidery supervision</strong>, where stitch angle and density decide whether a collar emblem looks bespoke or amateur.
+                    </p>
+                </div>
+
+                <div class="plate-bottom-right">
+                    <div class="spec-card" style="flex:0;">
+                        <div class="spec-card-title">Technical Craft Specifications</div>
+                        <div class="spec-row">
+                            <span class="spec-label">Ground &amp; Frame</span>
+                            <span class="spec-value">Matte cocoa-umber cotton, brass-clasp wooden hoop</span>
+                        </div>
+                        <div class="spec-row">
+                            <span class="spec-label">Primary Technique</span>
+                            <span class="spec-value">Padded high-density ivory satin contour stitch</span>
+                        </div>
+                        <div class="spec-row">
+                            <span class="spec-label">Composition Rule</span>
+                            <span class="spec-value">Diagonal mirrored flight; ~75% open negative space</span>
+                        </div>
+                    </div>
+
+                    <div class="psych-callout" style="margin-top:0; flex:1;">
+                        <span class="pc-tag">Psychological Artifact &bull; Restraint &amp; Movement</span>
+                        <h4>Why Leaving 75% Empty Creates Motion</h4>
+                        <p>
+                            Notice how your eyes automatically feel air and wind between the two wings. Leaving most of the dark cocoa canvas completely untouched signals quiet confidence—turning two simple white outlines into a symbol of peace, partnership, and timeless minimalism.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer class="running-footer">
+            <span class="rf-text">a-generative-slice.github.io/portfolio-pooja</span>
+            <span class="rf-text">Page 06 / 08</span>
+        </footer>
+    </section>
+
+    <!-- =================================================================
+         PAGE 7: SUPPLY, DEMAND & PSYCHOLOGY OF THE ART
+    ================================================================= -->
+    <section class="page">
+        <header class="running-header">
+            <span class="rh-left">H. Pooja &mdash; <span class="rh-accent">Market Reality &amp; Art Psychology</span></span>
+            <span class="rh-right">Supply, Demand &amp; Human Behavior</span>
+        </header>
+
+        <div class="page-body">
+            <span class="eyebrow">03 &bull; Supply, Demand &amp; Niche Industry Needs</span>
+            <h2 class="section-title">Why Genuine Embroidery Skill Is <em>More Valuable Today</em></h2>
+            <p class="lead">
+                Fast fashion did not kill embroidery—it flooded the world with cheap imitations, which made real tactile craft far rarer and far more profitable for boutiques, film teams, and universities.
+            </p>
+
+            <div class="sd-grid">
+                <div class="sd-card sd-oversupply">
+                    <span class="sd-tag">What the Market Has Too Much Of (Oversupply)</span>
+                    <h3>Cheap Shortcuts That Look Tired Fast</h3>
+                    <ul class="sd-list">
+                        <li><strong>Flat foil &amp; digital prints</strong> pretending to be embroidery—they look dull in close-up photos and crack after two washes.</li>
+                        <li><strong>Rushed mass-factory stitching</strong> with stiff cardboard backing that irritates skin and snags fine Kanchipuram silk threads.</li>
+                        <li><strong>Screen-only designers</strong> who sketch concepts on tablets but cannot guide an artisan&rsquo;s Aari hook, fix puckering, or verify machine density.</li>
+                    </ul>
+                </div>
+
+                <div class="sd-card sd-demand">
+                    <span class="sd-tag">What Buyers &amp; Institutions Actively Hunt For (Demand)</span>
+                    <h3>Hands-On Mastery That Bridges Art &amp; Production</h3>
+                    <ul class="sd-list">
+                        <li><strong>Custom, feather-light bridal couture</strong> where heavy gold drama sits comfortably on the shoulders for 10-hour South Indian weddings.</li>
+                        <li><strong>Fast, camera-ready swatch proofing</strong> for cinema costumes so directors approve color, sparkle, and fabric drape before final cutting.</li>
+                        <li><strong>Industry-tested educators</strong> who can walk into a NIFT or university sewing lab and demonstrate both heritage handwork and modern machine setup.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="niche-row">
+                <div class="niche-pill-card">
+                    <span class="np-num">Niche Need 01 &bull; Bridal &amp; Diaspora</span>
+                    <h4>Heirloom Personalization</h4>
+                    <p>Brides want motifs tied to their own stories—initials, temple florals, custom blouse backs—that never look copied from a wholesale rack.</p>
+                </div>
+                <div class="niche-pill-card">
+                    <span class="np-num">Niche Need 02 &bull; Regional Cinema</span>
+                    <h4>4K Close-Up Authenticity</h4>
+                    <p>High-definition lenses expose glued sequins instantly; genuine bead couching and satin thread contours read rich and authentic on screen.</p>
+                </div>
+                <div class="niche-pill-card">
+                    <span class="np-num">Niche Need 03 &bull; Fashion Education</span>
+                    <h4>Practice-First Mentorship</h4>
+                    <p>Design students crave mentors who have actually managed clients, deadlines, and workshops—turning classroom theory into real careers.</p>
+                </div>
+            </div>
+
+            <div class="psych-section">
+                <div class="psych-section-top">
+                    <h3>The Psychological Artifact: Why Humans <em>Bond</em> With Stitched Art</h3>
+                    <span>Behavioral Craft Insights</span>
+                </div>
+                <div class="psych-grid">
+                    <div class="psych-item">
+                        <h4>1. The Effort Heuristic (Visible Human Time)</h4>
+                        <p>Behavioral research shows people assign dramatically higher emotional and monetary value when they can visually trace human hours inside an object. Every aligned bead and satin curve quietly proves someone cared enough to slow down.</p>
+                    </div>
+                    <div class="psych-item">
+                        <h4>2. Tactile Memory &amp; Heirloom Identity</h4>
+                        <p>Flat prints speak only to the eyes. Raised embroidery invites touch—anchoring weddings, family milestones, and cinema characters in physical memory so garments are folded in tissue and preserved rather than thrown away.</p>
+                    </div>
+                    <div class="psych-item">
+                        <h4>3. Micro-Light Choreography</h4>
+                        <p>Because metallic coils, pearls, and twisted silk sit at subtle 3D angles, the surface shifts softly every time the wearer breathes or turns. That living warmth makes portraits glow naturally without artificial filters.</p>
+                    </div>
+                    <div class="psych-item">
+                        <h4>4. Psychological Threshold of Ceremony</h4>
+                        <p>Across Indian textile culture, intricate embroidery signals a mental shift from ordinary daily life into celebration and reverence. Wearing bespoke craft changes posture, confidence, and how others remember the moment.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer class="running-footer">
+            <span class="rf-text">a-generative-slice.github.io/portfolio-pooja</span>
+            <span class="rf-text">Page 07 / 08</span>
+        </footer>
+    </section>
+
+    <!-- =================================================================
+         PAGE 8: COMPLETE 5-VOLUME ROADMAP & COLOPHON
+    ================================================================= -->
+    <section class="page page-dark">
+        <header class="running-header">
+            <span class="rh-left">H. Pooja &mdash; <span class="rh-accent">The Complete Monograph Series</span></span>
+            <span class="rh-right">Credentials &amp; Direct Contact</span>
+        </header>
+
+        <div class="page-body">
+            <span class="eyebrow">04 &bull; Beyond Embroidery &mdash; Five Disciplines Under One Roof</span>
+            <h2 class="section-title">The Complete <em>5-Volume</em> Portfolio Library</h2>
+            <p class="lead" style="color:rgba(250, 247, 242, 0.8); margin-bottom:2mm;">
+                Embroidery is only the opening chapter. Explore H. Pooja&rsquo;s full specialization series—each structured with original studio plates, plain-English craft breakdowns, and practical application notes.
+            </p>
+
+            <div class="series-list">
+                <div class="series-row current">
+                    <div class="series-vol">VOL. 01</div>
+                    <div class="series-info">
+                        <h4>Hand &amp; Machine Embroidery</h4>
+                        <p>Gold bead couching, ivory pearl clusters, botanical hoop tension, and monochrome satin-stitch precision (3 studio plates).</p>
+                    </div>
+                    <div class="series-status">This Monograph</div>
+                </div>
+                <div class="series-row">
+                    <div class="series-vol">VOL. 02</div>
+                    <div class="series-info">
+                        <h4>Costumes Stitching &amp; Garment Construction</h4>
+                        <p>Pattern drafting, bridal blouses, structured gowns, flared lehengas, and traditional half-saree tailoring (10 studio plates).</p>
+                    </div>
+                    <div class="series-status">Series Edition</div>
+                </div>
+                <div class="series-row">
+                    <div class="series-vol">VOL. 03</div>
+                    <div class="series-info">
+                        <h4>Saree Pre-Pleating &amp; Advanced Draping</h4>
+                        <p>Box-folded Kanchipuram &amp; tissue silk engineering for 1-minute bridal wear, razor-sharp pallu geometry, and model styling (8 studio plates).</p>
+                    </div>
+                    <div class="series-status">Series Edition</div>
+                </div>
+                <div class="series-row">
+                    <div class="series-vol">VOL. 04</div>
+                    <div class="series-info">
+                        <h4>Fabric Sourcing &amp; Textile Science</h4>
+                        <p>GSM matching, direct handloom cluster sourcing, poplin placket alignment, discharge screen printing, and shrinkage auditing (5 studio plates).</p>
+                    </div>
+                    <div class="series-status">Series Edition</div>
+                </div>
+                <div class="series-row">
+                    <div class="series-vol">VOL. 05</div>
+                    <div class="series-info">
+                        <h4>Surface Printing &amp; Freehand Fabric Painting</h4>
+                        <p>Acrylic portraiture on cotton, botanical hand-painted denim, canvas accessories, and university lab surface design (6 studio plates).</p>
+                    </div>
+                    <div class="series-status">Series Edition</div>
+                </div>
+            </div>
+
+            <div class="cred-grid">
+                <div class="cred-box">
+                    <span class="cb-k">Academic Studio</span>
+                    <h4>NIFT Chennai</h4>
+                    <p>Teaching &amp; Lab Assistant in the Fashion Design Department—mentoring students in practical sewing, illustration, and fabric craft.</p>
+                </div>
+                <div class="cred-box">
+                    <span class="cb-k">Atelier Operations</span>
+                    <h4>6+ Years Boutique Lead</h4>
+                    <p>Head Designer &amp; Boutique Manager directing custom couture orders, client consultations, embroidery execution, and bridal styling.</p>
+                </div>
+                <div class="cred-box">
+                    <span class="cb-k">Screen Production</span>
+                    <h4>Cinema Costume Design</h4>
+                    <p>Character-driven wardrobe conceptualization for Tamil film productions—balancing authentic textiles with camera durability.</p>
+                </div>
+            </div>
+
+            <div class="closing-cta">
+                <div>
+                    <span class="eyebrow" style="color:var(--rosewood); margin-bottom:1.5mm;">Open for Academic, Film &amp; Couture Engagements</span>
+                    <h3>Let&rsquo;s Build Something <em>Worth Keeping.</em></h3>
+                    <p>
+                        Available for Professorial &amp; Fashion Technology Faculty roles, university craft workshops, cinema costume collaborations, and bespoke bridal consultations in Chennai and across India.
+                    </p>
+                </div>
+                <div class="contact-stack">
+                    <div class="contact-line">
+                        <span>Direct Email</span>
+                        <a href="mailto:h.pooja2002pj@gmail.com">h.pooja2002pj@gmail.com</a>
+                    </div>
+                    <div class="contact-line">
+                        <span>Phone / WhatsApp</span>
+                        <a href="tel:+919087470744">+91 9087470744</a>
+                    </div>
+                    <div class="contact-line">
+                        <span>Online Portfolio</span>
+                        <a href="https://a-generative-slice.github.io/portfolio-pooja/">a-generative-slice.github.io/portfolio-pooja</a>
+                    </div>
+                    <div class="contact-line">
+                        <span>Printable Resume</span>
+                        <a href="https://a-generative-slice.github.io/portfolio-pooja/resume.html">a-generative-slice.github.io/portfolio-pooja/resume.html</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer class="running-footer">
+            <span class="rf-text">Designed &amp; Published for H. Pooja &bull; A Generative Slice</span>
+            <span class="rf-text">Page 08 / 08</span>
+        </footer>
+    </section>
+
+</body>
+</html>
