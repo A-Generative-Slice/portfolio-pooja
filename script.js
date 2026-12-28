@@ -1,173 +1,186 @@
 document.addEventListener('DOMContentLoaded', () => {
-    // Reveal animations on scroll
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // Scroll reveal using IntersectionObserver (performant & anchor-jump safe)
     const reveals = document.querySelectorAll('.reveal');
+    if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+        reveals.forEach((el) => el.classList.add('active'));
+    } else {
+        const revealObserver = new IntersectionObserver(
+            (entries, observer) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            },
+            { rootMargin: '0px 0px -60px 0px', threshold: 0.05 }
+        );
+        reveals.forEach((el) => revealObserver.observe(el));
+    }
 
-    const revealOnScroll = () => {
-        const windowHeight = window.innerHeight;
-        const elementVisible = 150;
-
-        reveals.forEach((reveal) => {
-            const elementTop = reveal.getBoundingClientRect().top;
-            if (elementTop < windowHeight - elementVisible) {
-                reveal.classList.add('active');
-            }
-        });
-    };
-
-    window.addEventListener('scroll', revealOnScroll);
-    // Trigger once on load
-    revealOnScroll();
-
-    // Mobile menu toggle
+    // Mobile navigation menu toggle
     const hamburger = document.querySelector('.hamburger');
     const navLinks = document.querySelector('.nav-links');
     const navItems = document.querySelectorAll('.nav-links a');
-    
-    if (hamburger) {
+
+    const setMenuOpen = (open) => {
+        if (!hamburger || !navLinks) return;
+        hamburger.classList.toggle('active', open);
+        navLinks.classList.toggle('active', open);
+        hamburger.setAttribute('aria-expanded', String(open));
+    };
+
+    if (hamburger && navLinks) {
         hamburger.addEventListener('click', () => {
-            hamburger.classList.toggle('active');
-            navLinks.classList.toggle('active');
-            
-            // Prevent scrolling when menu is open
-            if (navLinks.classList.contains('active')) {
-                document.body.style.overflow = 'hidden';
-            } else {
-                document.body.style.overflow = '';
+            setMenuOpen(!navLinks.classList.contains('active'));
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && navLinks.classList.contains('active')) {
+                setMenuOpen(false);
+                hamburger.focus();
             }
         });
     }
 
-    // Smooth scrolling for anchor links and close mobile menu on click
-    navItems.forEach(anchor => {
+    // Smooth scrolling for in-page anchor links and close mobile menu on click
+    navItems.forEach((anchor) => {
         anchor.addEventListener('click', function (e) {
             const targetId = this.getAttribute('href');
-            
-            // If it's a normal link (like resume.html), don't prevent default
-            if (!targetId.startsWith('#')) {
-                return; 
+            if (!targetId || !targetId.startsWith('#')) {
+                setMenuOpen(false);
+                return;
             }
-            
+
             e.preventDefault();
-            
-            // Close menu if open
-            if (hamburger.classList.contains('active')) {
-                hamburger.classList.remove('active');
-                navLinks.classList.remove('active');
-                document.body.style.overflow = '';
-            }
-            
+            setMenuOpen(false);
+
             if (targetId === '#') return;
-            
             const targetElement = document.querySelector(targetId);
             if (targetElement) {
                 targetElement.scrollIntoView({
-                    behavior: 'smooth'
+                    behavior: prefersReducedMotion ? 'auto' : 'smooth'
                 });
             }
         });
     });
 
-    // Portfolio category dropdown toggle
+    // Portfolio category accordion (non-exclusive for side-by-side comparison & zero scroll jump)
     const portfolioCards = document.querySelectorAll('.portfolio-card');
 
-    portfolioCards.forEach(card => {
+    portfolioCards.forEach((card) => {
         const cardFront = card.querySelector('.card-front');
-        
-        cardFront.addEventListener('click', (e) => {
-            const isActive = card.classList.contains('active');
+        const expandBtn = card.querySelector('.expand-btn');
+        const dropdown = card.querySelector('.card-dropdown');
 
-            // Close other active cards for accordion effect
-            portfolioCards.forEach(c => {
-                if (c !== card) {
-                    c.classList.remove('active');
-                }
-            });
-
-            // Toggle current card
-            if (!isActive) {
-                card.classList.add('active');
-            } else {
-                card.classList.remove('active');
+        const toggleCard = () => {
+            const nextState = !card.classList.contains('active');
+            card.classList.toggle('active', nextState);
+            if (expandBtn) {
+                expandBtn.setAttribute('aria-expanded', String(nextState));
             }
-        });
+            if (dropdown) {
+                dropdown.inert = !nextState;
+            }
+        };
+
+        // Start collapsed dropdowns as inert so keyboard focus skips hidden controls
+        if (dropdown) {
+            dropdown.inert = true;
+        }
+
+        if (cardFront) {
+            cardFront.addEventListener('click', (e) => {
+                // Avoid triggering when clicking the preview media (opens lightbox)
+                if (e.target.closest('.card-media')) return;
+                toggleCard();
+            });
+        }
     });
 
-    // Lightbox Modal Functionality
+    // Native <dialog> Lightbox Modal
     const modal = document.getElementById('image-modal');
     const modalImg = document.getElementById('modal-img');
     const modalTitle = document.getElementById('modal-title');
     const modalDesc = document.getElementById('modal-desc');
-    const modalClose = document.getElementById('modal-close');
 
-    const galleryItems = document.querySelectorAll('.gallery-item');
+    const openLightbox = (img, titleText, descText) => {
+        if (!img || !modal || !modalImg) return;
+        modalImg.src = img.currentSrc || img.src;
+        modalImg.alt = img.alt || titleText || 'Portfolio preview';
+        if (modalTitle) modalTitle.textContent = titleText || '';
+        if (modalDesc) modalDesc.textContent = descText || '';
 
-    galleryItems.forEach(item => {
-        item.addEventListener('click', (e) => {
-            e.stopPropagation(); // Prevent accordion toggling
-            const img = item.querySelector('img');
-            const title = item.querySelector('h5');
-            const desc = item.querySelector('p');
-
-            if (img && modal) {
-                modalImg.src = img.src;
-                modalImg.alt = img.alt || '';
-                modalTitle.textContent = title ? title.textContent : '';
-                modalDesc.textContent = desc ? desc.textContent : '';
-
-                modal.classList.add('active');
-                document.body.style.overflow = 'hidden';
-            }
-        });
-    });
-
-    // Also allow card-front preview images to open in lightbox modal
-    const cardMedias = document.querySelectorAll('.card-media');
-    cardMedias.forEach(media => {
-        media.addEventListener('click', (e) => {
-            e.stopPropagation(); // Prevent accordion toggling
-            const img = media.querySelector('img');
-            const cardInfo = media.parentElement.querySelector('.card-info');
-            const title = cardInfo ? cardInfo.querySelector('h3') : null;
-            const desc = cardInfo ? cardInfo.querySelector('p') : null;
-
-            if (img && modal) {
-                modalImg.src = img.src;
-                modalImg.alt = img.alt || '';
-                modalTitle.textContent = title ? title.textContent : '';
-                modalDesc.textContent = desc ? desc.textContent : '';
-
-                modal.classList.add('active');
-                document.body.style.overflow = 'hidden';
-            }
-        });
-    });
-
-    const closeModal = () => {
-        if (modal) {
-            modal.classList.remove('active');
-            document.body.style.overflow = '';
+        if (!modal.open) {
+            modal.showModal();
         }
     };
 
-    if (modalClose) {
-        modalClose.addEventListener('click', closeModal);
-        modalClose.addEventListener('touchend', (e) => {
-            e.preventDefault();
-            closeModal();
-        });
-    }
-
     if (modal) {
-        modal.addEventListener('click', (e) => {
-            if (e.target === modal) {
-                closeModal();
+        modal.addEventListener('close', () => {
+            modal.returnValue = '';
+            if (modalImg) {
+                modalImg.removeAttribute('src');
+                modalImg.alt = '';
             }
         });
+
+        // Progressive-enhancement fallback for closedby="any" where unsupported (e.g., Safari)
+        if (!('closedBy' in HTMLDialogElement.prototype)) {
+            const isOutside = (e, dialog) => {
+                const r = dialog.getBoundingClientRect();
+                return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+            };
+            let pressedOutside = false;
+            modal.addEventListener('pointerdown', (e) => {
+                pressedOutside = isOutside(e, modal);
+            });
+            modal.addEventListener('pointerup', (e) => {
+                if (pressedOutside && isOutside(e, modal)) {
+                    modal.close();
+                }
+            });
+        }
     }
 
-    document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && modal && modal.classList.contains('active')) {
-            closeModal();
-        }
+    // Bind gallery items (click + keyboard Enter/Space)
+    document.querySelectorAll('.gallery-item').forEach((item) => {
+        const trigger = (e) => {
+            e.stopPropagation();
+            const img = item.querySelector('img');
+            const title = item.querySelector('h5');
+            const desc = item.querySelector('p');
+            openLightbox(img, title ? title.textContent : '', desc ? desc.textContent : '');
+        };
+
+        item.addEventListener('click', trigger);
+        item.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                trigger(e);
+            }
+        });
+    });
+
+    // Bind card-front preview images to open in lightbox
+    document.querySelectorAll('.card-media').forEach((media) => {
+        const trigger = (e) => {
+            e.stopPropagation();
+            const img = media.querySelector('img');
+            const cardInfo = media.parentElement ? media.parentElement.querySelector('.card-info') : null;
+            const title = cardInfo ? cardInfo.querySelector('h3') : null;
+            const desc = cardInfo ? cardInfo.querySelector('p') : null;
+            openLightbox(img, title ? title.textContent : '', desc ? desc.textContent : '');
+        };
+
+        media.addEventListener('click', trigger);
+        media.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                trigger(e);
+            }
+        });
     });
 });
